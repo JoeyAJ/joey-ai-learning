@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="Joey"><meta name="logo-source" content="JoeyAJ/nexaeon-web/public/assets/joey-eye.svg @ c2fd33323ce45015a91a9497fc7d287fcb6ee792"><meta name="copyright" content="© 2026 Joey. All rights reserved.">
+<meta name="description" content="JOEY AI Learning Lab — AI automation and idea-to-prototype interactive lessons.">
+<title>JOEY | AI Learning Lab</title><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjcwIDc4MCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPkpPRVkgSW5maW5pdHkgRXllPC90aXRsZT4KICA8ZGVzYz5BbiBpbmZpbml0eSBsb29wIGZsb3dpbmcgaW50byBhbiBleWUsIHdpdGggdGhyZWUgbmV1cmFsIGNvbm5lY3Rpb25zOiBwZW9wbGUsIHRlY2hub2xvZ3kgYW5kIGltYWdpbmF0aW9uLjwvZGVzYz4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImpvZXkiIHgxPSI0MCIgeTE9IjY1MCIgeDI9IjExNTAiIHkyPSIxMDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzZBOUZGIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM2OTUwRTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCNjYwRjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjam9leSkiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjgwIDM5MEMyMDUgMjk0IDE2OSAyNTUgMTE2IDI1NUMtMTQgMjU1LTE0IDUyNSAxMTYgNTI1QzIyNSA1MjUgMzY2IDI0MyA1NTUgMTE5Qzc4Ni0zNCAxMDU1IDc2IDEyMTcgMzkwQzEwNDggNjkyIDc5NiA4MTEgNTU3IDY1OUM0NDYgNTg3IDM1OSA0ODUgMjgwIDM5MFoiLz4KICAgIDxwYXRoIGQ9Ik0zNTggNDg1QzUxNCAzMTkgNjIwIDIxOCA3NTEgMjE2Qzg4MCAyMTQgOTkwIDMwMiAxMDY1IDM2OCIvPgogICAgPGNpcmNsZSBjeD0iNzUyIiBjeT0iMzk4IiByPSI5MSIvPgogICAgPHBhdGggZD0iTTMzNSAzMTlMMjQ2IDIxNk0zOTQgMjc0TDQwMCAxNTlNMzE2IDUzOEwyNDggNjA3IiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPC9nPgogIDxnIGZpbGw9InVybCgjam9leSkiPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjIxNiIgcj0iMjciLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNTkiIHI9IjI0Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iNjA3IiByPSIyNyIvPjwvZz4KPC9zdmc+">
+<style>
+
+:root{color-scheme:dark;--fg:#f7f8ff;--sub:#b9c5df;--border:#d4e0ff38;--violet:#a78bfa;--blue:#76c5ff;--bg:#090d21;--glass-edge:rgba(255,255,255,.26);--glass-fill:rgba(255,255,255,.10)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--fg);font:15px/1.65 system-ui,-apple-system,"Noto Sans KR","PingFang TC",sans-serif;background:#090d21;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:-18%;z-index:-3;background:radial-gradient(circle at 12% 10%,rgba(82,95,255,.42),transparent 26%),radial-gradient(circle at 84% 30%,rgba(80,183,255,.32),transparent 24%),radial-gradient(circle at 50% 88%,rgba(171,97,255,.26),transparent 24%),linear-gradient(140deg,#060a1b,#091128 44%,#0b0f24 100%);filter:blur(14px)}
+body:after{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(1200px 420px at 50% -10%,rgba(255,255,255,.07),transparent 60%),linear-gradient(180deg,rgba(255,255,255,.02),rgba(255,255,255,0));pointer-events:none}
+a{color:#a8d8ff}button,select{font:inherit}button{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #91d6ff;outline-offset:3px}
+.glass{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.10) 28%,rgba(145,205,255,.11) 58%,rgba(147,122,255,.10) 100%);border:1px solid var(--glass-edge);box-shadow:0 22px 70px rgba(0,8,34,.45),inset 0 1px rgba(255,255,255,.26),inset 0 -1px rgba(255,255,255,.06);backdrop-filter:blur(18px) saturate(185%) contrast(1.05);-webkit-backdrop-filter:blur(18px) saturate(185%) contrast(1.05);border-radius:26px}
+.glass:before{content:"";position:absolute;inset:1px 1px auto 1px;height:42%;border-radius:24px 24px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.38),rgba(255,255,255,.14) 42%,rgba(255,255,255,0) 100%);pointer-events:none;mix-blend-mode:screen;opacity:.95}
+.glass:after{content:"";position:absolute;right:-10%;top:-18%;width:56%;height:68%;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(255,255,255,.16) 28%,rgba(255,255,255,0) 70%);transform:rotate(-12deg);pointer-events:none;opacity:.65}
+header{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,rgba(11,17,42,.76),rgba(9,15,36,.58));backdrop-filter:blur(24px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 12px 26px rgba(0,0,0,.18)}
+nav{max-width:1160px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 20px}.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:white}.brand strong{font-size:19px;letter-spacing:.18em}.brand small{display:block;color:#b4c7e8;font-size:10px;letter-spacing:.1em}
+.logo-slot{display:block;width:67px;height:48px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(102,81,238,.48))}.lang{display:flex;gap:5px;padding:5px;border:1px solid rgba(255,255,255,.24);border-radius:16px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.04))}.lang button{border:0;background:none;color:#aab8d3;border-radius:11px;padding:7px 10px;font-size:12px}.lang button.active{color:white;background:linear-gradient(110deg,#6d62d5c9,#3b93c4c9)}
+main{max-width:1160px;margin:auto;padding:20px 20px 100px}.hero{padding:64px 0 35px;display:grid;grid-template-columns:1.2fr .8fr;gap:25px;align-items:center}.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;color:#99ccff}
+.hero-visual{display:flex;justify-content:flex-start;margin-bottom:14px}.hero-stage{position:relative;width:min(420px,84vw);aspect-ratio:1.23/1;display:grid;place-items:center;padding:28px 24px 40px;border-radius:34px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.08) 40%,rgba(93,146,255,.10) 70%,rgba(191,117,255,.10));border:1px solid rgba(255,255,255,.22);box-shadow:0 26px 80px rgba(5,10,32,.44),inset 0 1px rgba(255,255,255,.30),inset 0 -1px rgba(255,255,255,.08);backdrop-filter:blur(20px) saturate(185%);-webkit-backdrop-filter:blur(20px) saturate(185%);overflow:hidden}
+.hero-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 28% 18%,rgba(255,255,255,.42),transparent 26%),radial-gradient(circle at 72% 86%,rgba(120,195,255,.18),transparent 24%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,0));pointer-events:none}.hero-stage:after{content:"";position:absolute;left:12%;right:12%;bottom:16px;height:28px;border-radius:50%;background:radial-gradient(circle at center,rgba(10,16,48,.58),rgba(10,16,48,.02) 70%,transparent 80%);filter:blur(12px);animation:shadowPulse 3.4s ease-in-out infinite;opacity:.92}
+.hero-bot{position:relative;z-index:1;width:100%;display:grid;place-items:center;animation:logoHop 3.4s cubic-bezier(.36,.05,.28,1) infinite;transform-origin:50% 84%}.hero-eye-svg{width:100%;max-width:360px;display:block;filter:drop-shadow(0 0 32px rgba(153,109,255,.34))}.eye-outline,.neural-points{animation:logoTilt 3.4s ease-in-out infinite}.iris-wrap{transform-origin:752px 398px;animation:eyePeek 3.4s ease-in-out infinite}.pupil{transform-box:fill-box;transform-origin:center;animation:pupilBlink 3.4s ease-in-out infinite}.sparkle{animation:sparkleShift 3.4s ease-in-out infinite}
+h1{font-size:clamp(34px,5.5vw,65px);line-height:1.16;letter-spacing:-.04em;margin:16px 0}h1 em{font-style:normal;background:linear-gradient(110deg,#a7dfff,#b89dff);background-clip:text;color:transparent}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.3;margin:6px 0 12px}h3{font-size:19px;margin:5px 0 12px}p{margin:8px 0 14px}.muted{color:var(--sub)}.hero .lead{font-size:17px;max-width:670px}
+.hero-card{padding:25px}.hero-card .item{padding:12px 14px;margin:9px 0;border:1px solid rgba(255,255,255,.18);background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border-radius:15px}.hero-card .item b{color:#a8d7ff}
+section{scroll-margin-top:95px;margin:38px 0 65px}.panel{padding:25px;margin:18px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.card{padding:22px}.card .num{font-size:12px;color:#b6c6ff;font-weight:800;letter-spacing:.12em}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.btn{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 15px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.06));color:white;transition:.22s box-shadow,.22s transform,.22s background}.btn:hover{background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.12));box-shadow:0 8px 24px rgba(71,102,255,.16);transform:translateY(-1px)}.btn.primary{background:linear-gradient(115deg,rgba(99,93,212,.92),rgba(52,135,187,.92));border-color:rgba(184,207,255,.38);font-weight:700}.btn.active{background:linear-gradient(115deg,rgba(114,108,209,.70),rgba(61,147,196,.50));border-color:rgba(181,177,255,.56)}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0}.step{min-height:74px;font-size:13px;text-align:left}.step b{display:block;color:#c6d8ff}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:17px}.inset{background:linear-gradient(135deg,rgba(6,13,36,.68),rgba(10,16,42,.46));border:1px solid rgba(166,199,255,.18);border-radius:17px;padding:17px;min-height:130px;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:inset 0 1px rgba(255,255,255,.10)}.inset strong{color:#b7dfff}.label{font-size:12px;color:#b6ccff;font-weight:800;letter-spacing:.08em;margin:8px 0}.flow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.flow .unit{flex:1;min-width:125px;border-radius:13px;background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.17);padding:14px;text-align:center;font-size:13px;box-shadow:inset 0 1px rgba(255,255,255,.08)}.flow .arrow{color:#9bb9e5}
+select{padding:11px 13px;color:white;border-radius:12px;background:rgba(24,39,75,.72);border:1px solid rgba(154,182,228,.33);max-width:100%}.notice{border-left:3px solid #a99bff;padding:10px 15px;background:rgba(165,156,255,.10);border-radius:0 12px 12px 0;color:#d6e1f5}
+.tag{display:inline-block;border:1px solid rgba(185,202,255,.28);border-radius:50px;padding:4px 11px;font-size:12px;color:#d0e0fa;background:rgba(255,255,255,.06)}footer{border-top:1px solid rgba(255,255,255,.16);padding:30px 0;color:#b9c8df;font-size:13px}.watermark{position:fixed;right:14px;bottom:12px;z-index:5;pointer-events:none;border:1px solid rgba(255,255,255,.24);background:linear-gradient(135deg,rgba(255,255,255,.15),rgba(255,255,255,.05));backdrop-filter:blur(12px) saturate(170%);border-radius:14px;padding:7px 11px;font-size:11px;letter-spacing:.12em;color:#d1dbf8;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+@keyframes logoHop{0%,18%,100%{transform:translateY(0) rotate(0deg)}10%{transform:translateY(-28px) rotate(-2deg)}14%{transform:translateY(-12px) rotate(1.4deg)}24%{transform:translateY(0) rotate(0deg)}28%{transform:translateY(-8px) rotate(.7deg)}}
+@keyframes logoTilt{0%,100%{transform:rotate(0deg)}10%{transform:rotate(-1.8deg)}16%{transform:rotate(1.2deg)}22%{transform:rotate(0deg)}72%{transform:rotate(.8deg)}78%{transform:rotate(-.8deg)}}
+@keyframes eyePeek{0%,100%{transform:translateX(0)}40%{transform:translateX(0)}48%{transform:translateX(8px)}55%{transform:translateX(0)}80%{transform:translateX(-5px)}86%{transform:translateX(0)}}
+@keyframes pupilBlink{0%,44%,100%{transform:scaleY(1)}47%{transform:scaleY(.15)}50%{transform:scaleY(1)}74%{transform:scaleY(1)}76%{transform:scaleY(.28)}79%{transform:scaleY(1)}}
+@keyframes sparkleShift{0%,100%{transform:translate(0,0);opacity:.86}12%{transform:translate(5px,-3px);opacity:1}40%{transform:translate(0,0);opacity:.84}76%{transform:translate(-4px,2px);opacity:.96}}
+@keyframes shadowPulse{0%,18%,100%{transform:scaleX(1) scaleY(1);opacity:.88}10%{transform:scaleX(.84) scaleY(.72);opacity:.55}28%{transform:scaleX(.92) scaleY(.82);opacity:.7}}
+@media(max-width:820px){.hero,.two{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(2,1fr)}.hero{padding-top:40px}.panel{padding:18px}.flow{display:grid;grid-template-columns:1fr}.flow .arrow{text-align:center;transform:rotate(90deg)}.hero-visual{justify-content:center}.hero-stage{width:min(100%,410px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.hero-bot,.eye-outline,.neural-points,.iris-wrap,.pupil,.sparkle,.hero-stage:after{animation:none!important}}
+
+
+/* Guided example added without changing the original visual system */
+.case-stages{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}.case-stages .btn{font-size:12px;padding:8px 11px}
+.case-layout{display:grid;grid-template-columns:1fr 1fr;gap:17px}.case-column{min-width:0}.case-example{background:linear-gradient(135deg,rgba(6,13,36,.72),rgba(10,16,42,.48));border:1px solid rgba(166,199,255,.21);border-radius:15px;padding:15px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:122px;font-size:13px;line-height:1.75}
+.case-field{width:100%;border-radius:12px;border:1px solid rgba(174,198,255,.36);background:rgba(8,15,37,.72);color:#fff;padding:10px 12px;font:inherit}.case-task{padding:12px 14px;border:1px solid rgba(166,199,255,.22);border-radius:12px;background:rgba(255,255,255,.05);margin-bottom:10px}.case-task strong{color:#b8dbff}.case-mini{font-size:12px;color:var(--sub)}.case-choice{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.case-choice button{font-size:12px}.case-stat{display:flex;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.13);padding:8px 0}.case-stat:last-child{border:0}
+@media(max-width:800px){.case-layout{grid-template-columns:1fr}}
+
+/* Original-logic teaching extension: evidence-driven miniature application flow */
+.mini-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:9px;margin-bottom:13px}
+.mini-journey{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.mini-step{border:1px solid rgba(164,185,238,.24);padding:10px 7px;text-align:center;border-radius:12px;font-size:12px;color:#b6c5e4;background:rgba(5,13,39,.38)}
+.mini-step.is-current{color:white;border-color:#ae97ff;background:rgba(108,88,214,.26)}.mini-step.is-done{border-color:rgba(120,232,196,.6);color:#a8e8d7}
+.mini-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mini-pane{border:1px solid rgba(174,198,255,.25);border-radius:17px;background:rgba(7,15,40,.45);padding:18px;min-width:0}
+.mini-mail{background:rgba(255,255,255,.07);border:1px solid rgba(160,181,248,.22);border-radius:12px;padding:14px;white-space:pre-wrap}.mini-task{color:#e8efff;font-weight:600}
+.mini-status{font-size:14px;font-weight:700;color:#a9d7ff}.mini-advice{margin-top:20px;padding:12px;background:rgba(121,108,224,.13);border-left:3px solid #a293fc;border-radius:0 11px 11px 0}.mini-advice p{font-size:13px;margin:5px 0 0;color:#c6d4ed}
+.mini-panel{margin:16px 0;padding:19px;border:1px solid rgba(169,196,250,.27);border-radius:16px;background:rgba(10,19,49,.58)}.mini-panel>.btn{margin:8px 8px 0 0}.mini-check{display:flex;gap:9px;align-items:center;padding:12px;margin:12px 0;background:rgba(255,255,255,.07);border-radius:12px;cursor:pointer}.mini-check input{width:18px;height:18px;accent-color:#9c8aff}
+.mini-evidence{font-size:13px;color:#cbdafc;border:1px dashed #879ccc;border-radius:10px;padding:10px;margin:12px 0}.mini-feedback{min-height:24px;color:#c5d9f8}.mini-finish{font-weight:700;color:#8af0c4}.mini-log{padding:10px 15px;border-top:1px solid rgba(255,255,255,.16)}.mini-log p{font-size:12px;color:#c1cfe8;margin:4px 0}
+@media(max-width:800px){.mini-layout{grid-template-columns:1fr}.mini-journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<header><nav><a href="#top" class="brand"><img class="logo-slot" id="officialLogo" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjcwIDc4MCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPkpPRVkgSW5maW5pdHkgRXllPC90aXRsZT4KICA8ZGVzYz5BbiBpbmZpbml0eSBsb29wIGZsb3dpbmcgaW50byBhbiBleWUsIHdpdGggdGhyZWUgbmV1cmFsIGNvbm5lY3Rpb25zOiBwZW9wbGUsIHRlY2hub2xvZ3kgYW5kIGltYWdpbmF0aW9uLjwvZGVzYz4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImpvZXkiIHgxPSI0MCIgeTE9IjY1MCIgeDI9IjExNTAiIHkyPSIxMDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzZBOUZGIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM2OTUwRTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCNjYwRjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjam9leSkiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjgwIDM5MEMyMDUgMjk0IDE2OSAyNTUgMTE2IDI1NUMtMTQgMjU1LTE0IDUyNSAxMTYgNTI1QzIyNSA1MjUgMzY2IDI0MyA1NTUgMTE5Qzc4Ni0zNCAxMDU1IDc2IDEyMTcgMzkwQzEwNDggNjkyIDc5NiA4MTEgNTU3IDY1OUM0NDYgNTg3IDM1OSA0ODUgMjgwIDM5MFoiLz4KICAgIDxwYXRoIGQ9Ik0zNTggNDg1QzUxNCAzMTkgNjIwIDIxOCA3NTEgMjE2Qzg4MCAyMTQgOTkwIDMwMiAxMDY1IDM2OCIvPgogICAgPGNpcmNsZSBjeD0iNzUyIiBjeT0iMzk4IiByPSI5MSIvPgogICAgPHBhdGggZD0iTTMzNSAzMTlMMjQ2IDIxNk0zOTQgMjc0TDQwMCAxNTlNMzE2IDUzOEwyNDggNjA3IiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPC9nPgogIDxnIGZpbGw9InVybCgjam9leSkiPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjIxNiIgcj0iMjciLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNTkiIHI9IjI0Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iNjA3IiByPSIyNyIvPjwvZz4KPC9zdmc+" alt="JOEY Infinity Eye — official logo"><span><strong>JOEY</strong><small>AI LEARNING LAB</small></span></a><div class="lang" role="group" aria-label="Language"><button data-lang="zh" class="active">繁中</button><button data-lang="ko">한국어</button><button data-lang="en">EN</button></div></nav></header>
+<main id="top">
+<div class="hero"><div><div class="hero-visual"><div class="hero-stage"><div class="hero-bot"><svg class="hero-eye-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 780" fill="none" aria-hidden="true">
+  <title>JOEY Infinity Eye</title>
+  <desc>An infinity loop flowing into an eye, with three neural connections: people, technology and imagination.</desc>
+  <defs>
+    <linearGradient id="joeyHeroGradient" x1="40" y1="650" x2="1150" y2="100" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#36A9FF"/>
+      <stop offset=".48" stop-color="#6950E8"/>
+      <stop offset="1" stop-color="#B660F4"/>
+    </linearGradient>
+    <filter id="joeyGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0"/>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <g class="eye-outline" stroke="url(#joeyHeroGradient)" stroke-width="38" stroke-linecap="round" stroke-linejoin="round" filter="url(#joeyGlow)">
+    <path d="M280 390C205 294 169 255 116 255C-14 255-14 525 116 525C225 525 366 243 555 119C786-34 1055 76 1217 390C1048 692 796 811 557 659C446 587 359 485 280 390Z"/>
+    <path d="M358 485C514 319 620 218 751 216C880 214 990 302 1065 368"/>
+    <path d="M335 319L246 216M394 274L400 159M316 538L248 607" stroke-width="16"/>
+  </g>
+  <g class="neural-points" fill="url(#joeyHeroGradient)">
+    <circle cx="246" cy="216" r="27"/>
+    <circle cx="400" cy="159" r="24"/>
+    <circle cx="248" cy="607" r="27"/>
+  </g>
+  <g class="iris-wrap">
+    <circle class="iris" cx="752" cy="398" r="91" stroke="url(#joeyHeroGradient)" stroke-width="38" fill="rgba(121,88,255,0.08)"/>
+    <circle class="pupil" cx="752" cy="398" r="26" fill="url(#joeyHeroGradient)"/>
+    <ellipse class="sparkle" cx="785" cy="366" rx="16" ry="9" fill="rgba(255,255,255,0.78)"/>
+  </g>
+</svg></div></div></div><div class="eyebrow">JOEY / INTERACTIVE AI EDUCATION</div><h1 data-t="hero"></h1><p class="lead muted" data-t="lead"></p><div class="row"><a class="btn primary" href="#automation" data-t="goAuto"></a><a class="btn" href="#prototype" data-t="goProto"></a></div></div><div class="glass hero-card"><div class="eyebrow" data-t="roadmap"></div><div class="item"><b>01</b> · <span data-t="road1"></span></div><div class="item"><b>02</b> · <span data-t="road2"></span></div><div class="item"><b>03</b> · <span data-t="road3"></span></div></div></div>
+<section id="roles"><div class="eyebrow">01 / AI CAPABILITIES</div><h2 data-t="rolesTitle"></h2><p class="muted" data-t="rolesIntro"></p><div class="grid" id="roleCards"></div><div class="glass panel"><h3 data-t="rolesDemo"></h3><div class="row" id="roleButtons"></div><div class="two" style="margin-top:17px"><div><div class="label" data-t="input"></div><div class="inset" id="roleInput"></div></div><div><div class="label" data-t="output"></div><div class="inset" id="roleOutput"></div></div></div><p class="muted" style="font-size:12px" data-t="demoDisclaimer"></p></div></section>
+<section id="automation"><div class="eyebrow">02 / N8N WORKFLOW</div><h2 data-t="autoTitle"></h2><p class="muted" data-t="autoIntro"></p><div class="glass panel"><div class="two"><div><div class="eyebrow">AI × AUTOMATION</div><h3 data-t="bridgeTitle"></h3><p class="muted" data-t="bridgeDesc"></p><p class="notice" data-t="bridgeNote"></p></div><div class="inset" style="display:flex;flex-direction:column;justify-content:center;gap:14px"><div data-t="bridgeFlow"></div><a class="btn primary" href="JOEY_n8n_Playground.html" id="n8nLocalLink" target="_blank" rel="noopener" data-t="bridgeOpen"></a><small class="muted" data-t="bridgeLocal"></small></div></div></div></section>
+<section id="prototype"><div class="eyebrow">03 / IDEA TO PROTOTYPE</div><h2 data-t="protoTitle"></h2><p class="muted" data-t="protoIntro"></p><div class="glass panel"><h3 data-t="chooseIdea"></h3><div class="row" id="ideaButtons"></div><div class="steps" id="protoSteps"></div><h3 id="stageTitle"></h3><p class="muted" id="stageDesc"></p><div class="two"><div><div class="label" data-t="prompt"></div><div class="inset" id="stagePrompt"></div><button class="btn" style="margin-top:12px" id="copyPrompt" data-t="copy"></button></div><div><div class="label" data-t="deliverable"></div><div class="inset" id="stageResult"></div></div></div></div>
+<div class="glass panel" id="guidedCase"><div class="eyebrow" data-case="eyebrow"></div><h3 data-case="title"></h3><p class="muted" data-case="intro"></p><div class="case-stages" id="caseStages"></div><div class="case-layout"><div class="case-column"><div class="label" data-case="leftLabel"></div><div class="case-example" id="casePrompt"></div><div class="row" style="margin-top:12px"><button type="button" class="btn" id="caseCopy" data-case="copyPrompt"></button><button type="button" class="btn" id="caseReveal" data-case="showOutput"></button></div><div class="label" style="margin-top:15px" data-case="outputLabel"></div><div class="case-example" id="caseOutput" aria-live="polite"></div></div><div class="case-column"><div class="label" data-case="practiceLabel"></div><div id="caseActivity"></div><div class="notice" id="caseFeedback" aria-live="polite" style="margin-top:14px"></div></div></div><p class="muted" style="font-size:12px" data-case="disclaimer"></p></div>
+<div class="glass panel" id="miniLab"><div class="eyebrow">HANDS-ON DEMO / STUDENT SERVICE</div><h3 data-t="liveProto"></h3><p class="muted" data-t="liveIntro"></p><div class="row"><button class="btn" id="addRecord" data-t="add" type="button"></button><button class="btn" id="resetRecord" data-t="reset" type="button"></button></div><div id="records" style="margin-top:17px" aria-live="polite"></div><p class="muted" style="font-size:12px" data-t="liveDisclaimer"></p></div></section>
+<section id="difference"><div class="eyebrow">04 / PRODUCT THINKING</div><h2 data-t="diffTitle"></h2><div class="two"><div class="glass card"><h3>Prototype</h3><p data-t="prototypeMeaning"></p></div><div class="glass card"><h3>MVP</h3><p data-t="mvpMeaning"></p></div></div></section>
+<section id="start"><div class="eyebrow">05 / GET STARTED</div><h2 data-t="startTitle"></h2><div class="glass panel"><p data-t="startIntro"></p><div class="row"><select id="frequency" aria-label="Frequency"><option value="repeat" data-t="repeat"></option><option value="once" data-t="once"></option></select><select id="kind" aria-label="Work type"><option value="fixed" data-t="fixed"></option><option value="text" data-t="text"></option><option value="app" data-t="app"></option></select><button class="btn primary" id="recommend" data-t="recommend"></button></div><div class="inset" id="recommendResult" style="margin-top:14px"></div></div><div class="row"><a class="btn" href="https://docs.n8n.io/" target="_blank" rel="noopener">n8n Docs ↗</a><a class="btn" href="https://code.claude.com/docs/en/overview" target="_blank" rel="noopener">Claude Code ↗</a><a class="btn" href="https://developers.openai.com/codex" target="_blank" rel="noopener">Codex ↗</a></div></section>
+<footer><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjcwIDc4MCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPkpPRVkgSW5maW5pdHkgRXllPC90aXRsZT4KICA8ZGVzYz5BbiBpbmZpbml0eSBsb29wIGZsb3dpbmcgaW50byBhbiBleWUsIHdpdGggdGhyZWUgbmV1cmFsIGNvbm5lY3Rpb25zOiBwZW9wbGUsIHRlY2hub2xvZ3kgYW5kIGltYWdpbmF0aW9uLjwvZGVzYz4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImpvZXkiIHgxPSI0MCIgeTE9IjY1MCIgeDI9IjExNTAiIHkyPSIxMDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzZBOUZGIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM2OTUwRTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCNjYwRjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjam9leSkiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjgwIDM5MEMyMDUgMjk0IDE2OSAyNTUgMTE2IDI1NUMtMTQgMjU1LTE0IDUyNSAxMTYgNTI1QzIyNSA1MjUgMzY2IDI0MyA1NTUgMTE5Qzc4Ni0zNCAxMDU1IDc2IDEyMTcgMzkwQzEwNDggNjkyIDc5NiA4MTEgNTU3IDY1OUM0NDYgNTg3IDM1OSA0ODUgMjgwIDM5MFoiLz4KICAgIDxwYXRoIGQ9Ik0zNTggNDg1QzUxNCAzMTkgNjIwIDIxOCA3NTEgMjE2Qzg4MCAyMTQgOTkwIDMwMiAxMDY1IDM2OCIvPgogICAgPGNpcmNsZSBjeD0iNzUyIiBjeT0iMzk4IiByPSI5MSIvPgogICAgPHBhdGggZD0iTTMzNSAzMTlMMjQ2IDIxNk0zOTQgMjc0TDQwMCAxNTlNMzE2IDUzOEwyNDggNjA3IiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPC9nPgogIDxnIGZpbGw9InVybCgjam9leSkiPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjIxNiIgcj0iMjciLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNTkiIHI9IjI0Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iNjA3IiByPSIyNyIvPjwvZz4KPC9zdmc+" alt="JOEY Infinity Eye" style="width:105px;height:65px;object-fit:contain;object-position:left;display:block;margin-bottom:10px"><strong>JOEY · AI LEARNING LAB</strong><p>© 2026 Joey Personal AI Lab</p><p><a href="mailto:joeyaj11@gmail.com?subject=JOEY%20AI%20Learning%20Lab%20%7C%20Learning%20Feedback" id="joeyContact" data-case="contactLink">聯絡 Joey / Contact Joey</a></p><p data-t="copyright"></p><p data-t="logoNotice"></p><a href="https://nexaeon-web.vercel.app/" target="_blank" rel="noopener" data-t="portfolio"></a></footer></main><div class="watermark"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjcwIDc4MCIgZmlsbD0ibm9uZSI+CiAgPHRpdGxlPkpPRVkgSW5maW5pdHkgRXllPC90aXRsZT4KICA8ZGVzYz5BbiBpbmZpbml0eSBsb29wIGZsb3dpbmcgaW50byBhbiBleWUsIHdpdGggdGhyZWUgbmV1cmFsIGNvbm5lY3Rpb25zOiBwZW9wbGUsIHRlY2hub2xvZ3kgYW5kIGltYWdpbmF0aW9uLjwvZGVzYz4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9ImpvZXkiIHgxPSI0MCIgeTE9IjY1MCIgeDI9IjExNTAiIHkyPSIxMDAiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj48c3RvcCBzdG9wLWNvbG9yPSIjMzZBOUZGIi8+PHN0b3Agb2Zmc2V0PSIuNDgiIHN0b3AtY29sb3I9IiM2OTUwRTgiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNCNjYwRjQiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KICA8ZyBzdHJva2U9InVybCgjam9leSkiIHN0cm9rZS13aWR0aD0iMzgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCI+CiAgICA8cGF0aCBkPSJNMjgwIDM5MEMyMDUgMjk0IDE2OSAyNTUgMTE2IDI1NUMtMTQgMjU1LTE0IDUyNSAxMTYgNTI1QzIyNSA1MjUgMzY2IDI0MyA1NTUgMTE5Qzc4Ni0zNCAxMDU1IDc2IDEyMTcgMzkwQzEwNDggNjkyIDc5NiA4MTEgNTU3IDY1OUM0NDYgNTg3IDM1OSA0ODUgMjgwIDM5MFoiLz4KICAgIDxwYXRoIGQ9Ik0zNTggNDg1QzUxNCAzMTkgNjIwIDIxOCA3NTEgMjE2Qzg4MCAyMTQgOTkwIDMwMiAxMDY1IDM2OCIvPgogICAgPGNpcmNsZSBjeD0iNzUyIiBjeT0iMzk4IiByPSI5MSIvPgogICAgPHBhdGggZD0iTTMzNSAzMTlMMjQ2IDIxNk0zOTQgMjc0TDQwMCAxNTlNMzE2IDUzOEwyNDggNjA3IiBzdHJva2Utd2lkdGg9IjE2Ii8+CiAgPC9nPgogIDxnIGZpbGw9InVybCgjam9leSkiPjxjaXJjbGUgY3g9IjI0NiIgY3k9IjIxNiIgcj0iMjciLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSIxNTkiIHI9IjI0Ii8+PGNpcmNsZSBjeD0iMjQ4IiBjeT0iNjA3IiByPSIyNyIvPjwvZz4KPC9zdmc+" alt="" aria-hidden="true" style="width:28px;height:21px;object-fit:contain;vertical-align:middle;margin-right:5px">© JOEY · ORIGINAL</div>
+<script>
+const translations={
+zh:{
+hero:'讓 AI 從想法走向實作：<em>看得見、玩得到</em>',lead:'兩條互動學習路線：AI × n8n 自動化，以及 ChatGPT → Claude Code → Codex 的原型開發。親自操作，不只是閱讀說明。',
+goAuto:'體驗工作自動化',goProto:'體驗想法到原型',roadmap:'你的學習地圖',road1:'理解 AI 的三種能力',road2:'體驗 n8n 工作流程',road3:'從想法打造 Prototype',
+rolesTitle:'AI 負責理解、分析與生成',rolesIntro:'n8n 負責觸發和串接系統；AI 處理需要語言理解、判讀與內容產生的任務。不是每個節點都需要 AI。',
+rolesDemo:'切換 AI 的工作角色',input:'輸入 / 指令',output:'預期結果（模擬）',demoDisclaimer:'這些結果是預先設計的教學示例，並未呼叫真正的 AI 模型。',
+roleNames:['理解','分析','生成'],roleDescs:['從自由文字擷取姓名、項目與文件資訊','對照規則，指出缺漏及不確定性','撰寫通知、摘要或回覆草稿'],
+roleInputs:['您好，我是李華，申請 AI 經營學系，已附上成績單。','申請規則：必須提供護照與成績單。郵件只提到成績單。','請根據待補交的文件清單，撰寫禮貌的補件郵件。'],
+roleOutputs:['姓名：李華\n申請項目：AI 經營學系\n聲稱附件：成績單\n護照：未提及','可能缺少護照；但仍須實際核對附件，不能只依郵件文字下結論。','主旨：申請文件補交通知\n您好，感謝您的申請。請確認是否已提供護照影本；若尚未提供，請依指定管道補交。'],
+autoTitle:'互動模擬：一封申請郵件如何被處理？',autoIntro:'點選缺件或齊全情境，再逐步觀察 n8n 節點、AI 任務與人工核准。',
+caseNames:['缺件案例','文件齊全'],flowNames:['收信','AI 擷取','驗證 / 分流','更新紀錄','人工核准'],whatHappens:'這一步做什麼',realNode:'對應 n8n 節點 / 設定',prev:'上一步',next:'下一步',step:'步驟',
+autoDetails:[
+['Gmail 偵測到一封新的申請郵件。','AI 閱讀文字並擷取申請人及提到的附件。','對照必要文件清單；標記可能缺少護照。','在測試試算表中更新為「待補件」。','AI 產生補件通知草稿，由人確認收件人和內容後寄出。'],
+['Gmail 偵測到一封新的申請郵件。','AI 擷取申請資訊及郵件聲稱的文件。','檢查附件是否確實存在；資料符合規則才分流。','在測試試算表中更新為「待人工複核」。','人工確認文件內容與處理結果，再決定下一步。']],
+autoNodes:['Gmail Trigger：指定測試信箱與篩選條件。','Gmail 取得內文／附件 → 文字解析 → AI Information Extractor；輸出結構化欄位。','IF / Switch：檢查欄位、附件與必備清單；錯誤轉人工。','Google Sheets：依郵件 ID 新增或更新，避免重複紀錄。','建立 Gmail Draft → 審核者確認 → Gmail Send；加入錯誤處理與紀錄。'],
+safety:'教學模擬不連接真實 Gmail、n8n 或 AI。正式流程應使用測試資料、驗證附件、取得權限，涉及個資與正式決策時保留人工審核。',
+protoTitle:'從一個想法到可點擊的 Prototype',protoIntro:'示範 ChatGPT 頭腦風暴 → Claude Code 建立框架 → Codex 審查優化 → 使用者測試 → MVP 價值驗證。這是教學分工，不是工具能力的硬性限制。',
+chooseIdea:'選擇你的產品想法',ideas:['學生服務看板','會議待辦追蹤','辦公室借用系統'],stages:['ChatGPT 構想','Claude Code 開發','Codex 優化','使用者測試','MVP 驗證'],
+stageDescs:['釐清使用者、痛點、功能優先順序與成功標準。','將規格轉為可操作的介面和核心流程。','檢查程式錯誤、易用性、無障礙及測試。','讓目標使用者操作，記錄卡住的步驟。','讓真實使用者完成核心任務，觀察是否創造價值。'],
+prompt:'可複製的 AI 指令',deliverable:'預期交付物',copy:'複製指令',copied:'已複製',
+stagePrompts:[
+'我想做「{idea}」。請和我頭腦風暴：目標使用者、最痛的問題、3 個必要功能、使用流程、風險、Prototype 驗收標準。不要直接寫程式。',
+'請根據「{idea}」的需求規格建立可在本機啟動的響應式 Prototype。先列出檔案結構與啟動方式，再完成核心互動。使用假資料，不要連接真實個資。',
+'請審查「{idea}」Prototype 的程式碼。優先修正功能錯誤、狀態處理、手機體驗與無障礙問題，補上必要測試；保留原有設計，不要無理由重寫。',
+'請設計 5 個真實使用者測試任務，觀察使用者能否完成「{idea}」的核心流程。記錄成功率、困惑點與修正優先級。',
+'請為「{idea}」提出最小可行產品範圍、真實使用流程、可量測的價值指標、資料安全要求及小規模試用計畫。'],
+stageResults:['一頁需求摘要、使用者流程與驗收條件','可點擊 Prototype、原始碼與啟動說明','修正紀錄、測試結果與更穩定的版本','任務完成紀錄與優先修正清單','可運作的核心產品與真實回饋指標'],
+liveProto:'親自操作：協助學生完成一筆申請',liveIntro:'現在你是學生服務人員。閱讀學生來信、核對附件、更新正確狀態，最後確認通知草稿。這是一個有目標、有判斷依據的迷你原型，不是隨意切換狀態。',
+add:'切換練習情境',reset:'重新開始',record:'示例項目',statuses:['待處理','處理中','已完成'],liveDisclaimer:'示例資料只保存在目前頁面的記憶體中，不會傳送到伺服器。',
+diffTitle:'Prototype 和 MVP 有什麼不同？',prototypeMeaning:'Prototype（原型）：主要用來驗證想法、流程和介面。可以使用假資料，功能不必完整。',mvpMeaning:'MVP（最小可行產品）：用足夠完整的核心功能，讓目標使用者實際使用並驗證產品價值。',
+startTitle:'你應該從哪裡開始？',startIntro:'選擇工作頻率和類型，取得第一步建議。',repeat:'每天／每週重複',once:'偶爾或一次性',fixed:'固定規則與表格',text:'郵件、文件、文字',app:'想製作自己的工具',recommend:'產生建議',
+advice:['先用 n8n 的 Manual Trigger + Google Sheets 建立不含 AI 的測試流程。','先定義 AI 要理解的欄位，再用 n8n 串接；記得驗證輸出及人工審核。','先用 ChatGPT 釐清需求，再讓 Claude Code 建立 Prototype，交給 Codex 審查優化。','如果不是經常重複的工作，先用 ChatGPT 手動完成一次，再判斷是否值得自動化。'],
+bridgeTitle:'當 AI 能解決問題，下一步如何讓它持續運作？',bridgeDesc:'例如，你已經讓 AI 讀懂申請郵件、整理缺漏資料並寫出通知草稿。若這類工作每天重複出現，就可以考慮讓自動化工具負責接收、傳遞與記錄，AI 則專注在需要理解與生成的部分。',bridgeNote:'先練習判斷：哪些工作需要 AI？哪些可以交由固定規則處理？哪些關鍵決定仍需要人工確認？',bridgeFlow:'發現重複問題 → AI 理解與生成 → 規則檢查 → 人工確認 → 評估自動化',bridgeOpen:'前往 n8n 互動工作流程實驗室',bridgeLocal:'想深入操作節點、資料流與分支？在專題實驗室中繼續練習。',
+ copyright:'本教材的原創編排、介面與文字請勿移除署名或冒稱作者；第三方產品及商標歸各權利人所有。',logoNotice:'品牌標誌採用 JOEY 官網原始 Infinity Eye SVG，未重新繪製。',portfolio:'Joey 研究室／作品集 ↗'
+},
+ko:{
+hero:'아이디어부터 실제 구현까지, <em>AI로 직접 만들어보기</em>',lead:'AI × n8n으로 업무를 자동화하고, ChatGPT → Claude Code → Codex로 아이디어를 Prototype까지 구현해 봅니다. 직접 클릭하면서 흐름을 익히는 인터랙티브 가이드입니다.',
+goAuto:'자동화 워크플로우 체험',goProto:'아이디어 → Prototype 체험',roadmap:'학습 로드맵',road1:'AI 핵심 역할 이해하기',road2:'n8n 워크플로우 체험',road3:'아이디어를 Prototype으로 만들기',
+rolesTitle:'AI가 하는 일: 이해 · 분석 · 콘텐츠 생성',rolesIntro:'n8n은 트리거와 앱 연동을 맡고, AI는 이메일 내용 이해·정보 분석·답변 초안 생성을 맡습니다. 단순한 자동화까지 AI를 붙일 필요는 없습니다.',
+rolesDemo:'AI 역할별 결과 비교하기',input:'Input / Prompt',output:'Output 미리보기 (Demo)',demoDisclaimer:'Demo용 예시 결과입니다. 실제 AI API를 호출하지 않습니다.',
+roleNames:['이해','분석','생성'],roleDescs:['메일에서 이름·지원 학과·첨부서류 정보 추출','필수 조건과 비교해 누락 가능성 체크','안내 메일·요약·답변 Draft 작성'],
+roleInputs:['안녕하세요. 저는 이화이고 AI경영학과에 지원합니다. 성적증명서를 첨부했습니다.','지원 규칙: 여권과 성적증명서 필수. 이메일에는 성적증명서만 언급됨.','미제출 서류 목록을 바탕으로 정중한 보완 요청 메일을 작성해 주세요.'],
+roleOutputs:['이름: 이화\n지원 학과: AI경영학과\n언급된 첨부: 성적증명서\n여권: 언급 없음','여권이 누락되었을 수 있습니다. 실제 첨부파일을 확인해야 하며 이메일 문구만으로 판단하면 안 됩니다.','제목: 지원 서류 보완 요청\n안녕하세요. 지원해 주셔서 감사합니다. 여권 사본 제출 여부를 확인하시고, 미제출 시 지정된 경로로 제출해 주시기 바랍니다.'],
+autoTitle:'실전 시나리오: 지원 메일 자동 처리',autoIntro:'케이스를 선택하고 Gmail → AI → 조건 분기 → Sheets → 담당자 승인까지 워크플로우를 따라가 보세요.',
+caseNames:['누락 서류 있음','서류 제출 완료'],flowNames:['Gmail 트리거','AI 데이터 추출','조건 체크','Sheets 업데이트','담당자 확인'],whatHappens:'이 단계에서 일어나는 일',realNode:'n8n 노드 / 세팅',prev:'이전',next:'다음',step:'단계',
+autoDetails:[
+['Gmail에서 새 지원 이메일을 감지합니다.','AI가 본문을 읽고 지원자 및 언급된 서류를 추출합니다.','필수 서류 목록과 비교하여 여권 누락 가능성을 표시합니다.','테스트 시트의 상태를 「보완 필요」로 변경합니다.','AI가 보완 요청 초안을 작성하고 담당자가 확인한 뒤 발송합니다.'],
+['Gmail에서 새 지원 이메일을 감지합니다.','AI가 지원 정보와 이메일에 언급된 서류를 추출합니다.','첨부파일이 실제 존재하는지 확인한 뒤 규칙에 따라 분기합니다.','테스트 시트의 상태를 「담당자 확인 대기」로 변경합니다.','담당자가 서류 내용과 결과를 확인한 뒤 다음를 결정합니다.']],
+autoNodes:['Gmail Trigger: 테스트 메일함과 필터 설정.','Gmail 본문/첨부 수집 → 텍스트 추출 → AI Information Extractor; 구조화된 필드 출력.','IF / Switch: 필수 필드, 첨부파일 및 서류 목록 검증; 예외는 담당자에게 전달.','Google Sheets: 메일 ID를 기준으로 추가 또는 갱신하여 중복 방지.','Gmail Draft 작성 → 담당자 승인 → Gmail Send; 오류 처리와 기록 추가.'],
+safety:'이 화면은 워크플로우 Demo입니다. 실제 Gmail·n8n·AI API는 연결되지 않습니다. 운영 환경에서는 테스트 데이터, 권한 설정, 첨부파일 확인, 담당자 승인 단계를 꼭 넣어야 합니다.',
+protoTitle:'아이디어 하나로 시작하는 Prototype 빌드',protoIntro:'ChatGPT로 아이디어를 정리하고, Claude Code로 첫 버전을 만들고, Codex로 코드 리뷰와 개선을 진행합니다. 그다음 유저 테스트를 통해 MVP로 갈 수 있을지 판단해 보세요. 도구별 역할은 이해를 돕기 위한 예시입니다.',
+chooseIdea:'만들어 보고 싶은 아이디어 선택',ideas:['학생 서비스 대시보드','회의 액션 아이템 트래커','사무용품 대여 관리 툴'],stages:['ChatGPT 아이디어 정리','Claude Code 빌드','Codex 코드 리뷰','유저 테스트','MVP 검증'],
+stageDescs:['누가 왜 쓸지 정리하고 꼭 필요한 기능부터 골라봅니다.','요구사항을 실제 클릭할 수 있는 Prototype으로 구현합니다.','버그·모바일 UX·접근성·테스트를 체크하고 개선합니다.','실제 타깃 유저에게 써 보게 하고 막히는 구간을 확인합니다.','핵심 기능을 실제로 제공하고 사용 가치가 있는지 검증합니다.'],
+prompt:'바로 복사해서 쓸 수 있는 Prompt',deliverable:'이번 단계에서 나올 결과물',copy:'Prompt 복사',copied:'복사됨',
+stagePrompts:[
+'저는 「{idea}」을/를 만들고 싶습니다. 대상 사용자, 핵심 문제, 필수 기능 3개, 사용자 흐름, 위험, Prototype 검수 기준을 함께 정리해 주세요. 아직 코드는 작성하지 마세요.',
+'「{idea}」 요구사항을 바탕으로 로컬에서 실행 가능한 반응형 Prototype을 만드세요. 파일 구조와 실행 방법을 먼저 제시하고 핵심 상호작용을 구현하세요. 가상 데이터만 사용하세요.',
+'「{idea}」 Prototype의 코드를 검토하세요. 기능 오류, 상태 관리, 모바일 사용성, 접근성을 우선 개선하고 필요한 테스트를 추가하세요. 이유 없이 전체를 재작성하지 마세요.',
+'「{idea}」 핵심 흐름에 대한 유저 테스트 과제 5개를 작성하고 성공률, 혼란 지점, 수정 우선순위를 기록할 방법을 제안하세요.',
+'「{idea}」의 MVP 범위, 실제 사용자 흐름, 측정 가능한 가치 지표, 데이터 보안 요구사항 및 소규모 시범 운영 계획을 제안하세요.'],
+stageResults:['한 페이지 요구사항, 사용자 흐름, 검수 기준','클릭 가능한 Prototype, 소스 코드, 실행 안내','수정 내역, 테스트 결과, 안정화된 버전','과제 수행 결과와 개선 우선순위','실행 가능한 핵심 제품과 실제 피드백 지표'],
+liveProto:'직접 해보기: 학생 신청 한 건 처리하기',liveIntro:'학생 서비스 담당자가 되어 문의를 읽고 첨부파일을 확인한 뒤 올바른 상태를 선택하고 안내문 초안을 승인해 보세요. 무작위 상태 변경이 아닌 실제 업무 순서 연습입니다.',
+add:'연습 상황 바꾸기',reset:'다시 시작',record:'샘플 항목',statuses:['대기','진행 중','완료'],liveDisclaimer:'샘플 데이터는 브라우저 화면에서만 사용되며 서버로 전송되지 않습니다.',
+diffTitle:'Prototype이랑 MVP, 뭐가 다를까요?',prototypeMeaning:'Prototype은 “이 아이디어를 이렇게 만들면 어떨까?”를 빠르게 확인하는 데모입니다. 샘플 데이터와 일부 기능만 있어도 괜찮습니다.',mvpMeaning:'MVP는 핵심 기능을 실제로 쓸 수 있게 만든 최소 버전입니다. 타깃 유저가 정말 필요로 하는지 피드백으로 검증합니다.',
+startTitle:'내 업무엔 어디서부터 시작하면 될까요?',startIntro:'지금 하고 있는 업무 성격을 골라보면, 가장 현실적인 시작 방법을 추천해 드립니다.',repeat:'매일·매주 반복',once:'가끔 / 일회성',fixed:'반복되는 규칙 / Excel',text:'메일 / 문서 / 텍스트',app:'내가 쓸 Tool 만들기',recommend:'추천 확인',
+advice:['먼저 n8n의 Manual Trigger와 Google Sheets만 연결해서 작은 자동화부터 테스트해 보세요. AI는 꼭 필요할 때 추가하면 됩니다.','AI가 추출할 필드를 정의한 뒤 n8n에 연결하세요. 출력 검증과 담당자 확인도 필요합니다.','ChatGPT로 아이디어를 구체화하고 Claude Code로 Prototype을 빠르게 만든 다음, Codex로 코드 리뷰와 UX 개선을 진행해 보세요.','한 번만 할 일이라면 굳이 자동화부터 만들 필요 없습니다. ChatGPT로 먼저 해 보고 반복할 가치가 있는지 판단하세요.'],
+bridgeTitle:'AI로 문제를 해결했다면, 반복 업무는 어떻게 자동화할까요?',bridgeDesc:'예를 들어 AI가 지원 메일을 읽고 누락 서류를 정리하여 안내문 초안을 작성했습니다. 이런 일이 매일 반복된다면 자동화 도구가 접수·전달·기록을 맡고, AI는 이해와 생성에 집중할 수 있습니다.',bridgeNote:'생각해 보세요. AI가 필요한 단계는 무엇일까요? 고정 규칙으로 처리할 일은 무엇이며, 담당자 확인이 필요한 결정은 무엇일까요?',bridgeFlow:'반복 문제 발견 → AI 이해·생성 → 규칙 확인 → 담당자 승인 → 자동화 검토',bridgeOpen:'n8n 인터랙티브 워크플로 실습으로 이동',bridgeLocal:'노드, 데이터 흐름 및 분기 실습은 별도 전문 수업에서 이어집니다.',
+ copyright:'교육 콘텐츠와 UI의 출처 표기는 유지해 주세요. ChatGPT·n8n·Claude Code·Codex 등 제3자 브랜드의 권리는 각 소유자에게 있습니다.',logoNotice:'JOEY 공식 사이트에서 사용하는 Infinity Eye SVG 원본을 그대로 적용했습니다.',portfolio:'Joey AI 연구실 / 포트폴리오 ↗'
+},
+en:{
+hero:'Move from an idea to something <em>you can actually use</em>',lead:'Explore two hands-on paths: use AI and n8n to automate repetitive work, or take a fresh idea from ChatGPT brainstorming to a working prototype built with Claude Code and refined with Codex.',
+goAuto:'Try workflow automation',goProto:'Explore idea to prototype',roadmap:'Your learning roadmap',road1:'Understand three AI capabilities',road2:'Explore an n8n workflow',road3:'Turn an idea into a prototype',
+rolesTitle:'AI understands, analyzes, and generates',rolesIntro:'n8n triggers workflows and connects systems. AI handles language understanding, assisted analysis, and content creation. Not every workflow step needs AI.',
+rolesDemo:'See what AI actually does',input:'Input / instruction',output:'Example output (simulated)',demoDisclaimer:'These are illustrative outputs, not live AI responses.',
+roleNames:['Understand','Analyze','Generate'],roleDescs:['Extract names, programs, and document details from free text','Compare against rules and flag missing information or uncertainty','Draft notifications, summaries, or replies'],
+roleInputs:['Hello, I am Lee Hua. I am applying to AI Management and have attached my transcript.','Requirements: passport and transcript. The email mentions only the transcript.','Draft a polite email requesting the missing application document.'],
+roleOutputs:['Name: Lee Hua\nProgram: AI Management\nMentioned attachment: Transcript\nPassport: Not mentioned','A passport may be missing. Verify actual attachments; do not rely on the email text alone.','Subject: Additional application document\nHello, thank you for applying. Please confirm whether you have provided a copy of your passport and submit it through the designated channel if missing.'],
+autoTitle:'Try it: automate an application email',autoIntro:'Pick a scenario and follow the workflow from incoming email to AI extraction, rule checks, record updates, and final staff approval.',
+caseNames:['Missing document','Documents complete'],flowNames:['Receive email','AI extraction','Validate / route','Update records','Human approval'],whatHappens:'What happens here',realNode:'n8n node / configuration',prev:'Previous',next:'Next',step:'Step',
+autoDetails:[
+['Gmail detects a new application email.','AI reads the message and extracts applicant details and mentioned documents.','Compare with requirements and flag a potentially missing passport.','Update the test spreadsheet status to “Documents needed.”','AI drafts a follow-up message; a person reviews the recipient and text before sending.'],
+['Gmail detects a new application email.','AI extracts applicant details and documents mentioned in the email.','Verify that attachments actually exist before routing by rules.','Update the test spreadsheet status to “Awaiting human review.”','A staff member reviews the documents and decides the next step.']],
+autoNodes:['Gmail Trigger: configure a test inbox and filters.','Retrieve Gmail body/attachments → parse text → AI Information Extractor; output structured fields.','IF / Switch: validate fields, actual attachments, and requirements; route exceptions to humans.','Google Sheets: upsert by message ID to prevent duplicates.','Create Gmail Draft → human review → Gmail Send; add logging and error handling.'],
+safety:'This is a teaching simulation, not a connection to Gmail, n8n, or AI. Real deployment requires test data, attachment validation, permissions, and human review for personal data or consequential decisions.',
+protoTitle:'From rough idea to clickable prototype',protoIntro:'Start by brainstorming with ChatGPT, build a first version with Claude Code, and then use Codex for code review and refinements. Test it with real people before deciding what belongs in an MVP. These roles are suggested, not restrictive.',
+chooseIdea:'Pick an idea to build',ideas:['Student service tracker','Meeting action tracker','Office equipment loans'],stages:['ChatGPT planning','Claude Code build','Codex refinement','User testing','MVP validation'],
+stageDescs:['Clarify users, pain points, priorities, and success criteria.','Turn the specification into a working interface and core interactions.','Review bugs, usability, accessibility, and tests.','Watch target users try tasks and document friction.','Let real users complete core tasks and measure value.'],
+prompt:'Copy-and-use prompt',deliverable:'What you should have at the end',copy:'Copy prompt',copied:'Copied',
+stagePrompts:[
+'I want to build “{idea}”. Brainstorm the target users, key pain point, three essential features, user journey, risks, and prototype acceptance criteria. Do not write code yet.',
+'Build a locally runnable responsive prototype for “{idea}”. First describe the file structure and launch steps, then implement core interactions. Use sample data, not real personal information.',
+'Review the “{idea}” prototype code. Prioritize functional bugs, state handling, mobile usability, accessibility, and tests. Preserve the design and avoid unnecessary rewrites.',
+'Design five realistic user testing tasks for “{idea}”. Track task completion, confusion points, and improvement priorities.',
+'Propose the minimum viable product scope for “{idea}”, a real user journey, measurable value metrics, data safeguards, and a small pilot plan.'],
+stageResults:['One-page requirements, user journey, acceptance criteria','Clickable prototype, source code, launch instructions','Change log, test results, more reliable version','Task results and prioritized improvements','Working core product and real feedback metrics'],
+liveProto:'Hands-on mini prototype: process one application',liveIntro:'Act as a student services officer: read the request, verify attachments, update the appropriate status, then approve a draft notice. This is a guided task with evidence, not an arbitrary status toggle.',
+add:'Switch scenario',reset:'Start again',record:'Sample record',statuses:['Pending','In progress','Completed'],liveDisclaimer:'Sample data stays in this page’s memory and is not sent to a server.',
+diffTitle:'Prototype vs. MVP: what’s the difference?',prototypeMeaning:'A prototype helps you test how an idea looks and feels. It can use sample data and doesn’t need every feature to work.',mvpMeaning:'An MVP has just enough working functionality for real users to try it and tell you whether it solves a meaningful problem.',
+startTitle:'What should you automate first?',startIntro:'Tell us what kind of task you have, and we’ll suggest a practical first step.',repeat:'Daily / weekly',once:'Occasional / one-off',fixed:'Fixed rules and tables',text:'Emails, documents, text',app:'Build my own tool',recommend:'Show my starting point',
+advice:['Start with a no-AI test workflow using n8n Manual Trigger + Google Sheets.','Define the fields AI must understand, then connect it with n8n. Validate outputs and require human approval.','Use ChatGPT to refine requirements, Claude Code to build a prototype, and Codex to review and improve it.','For infrequent tasks, try completing one manually with ChatGPT before investing in automation.'],
+bridgeTitle:'Once AI solves a problem, how do you make it repeatable?',bridgeDesc:'Imagine AI has read an application email, identified missing details and drafted a reply. If the work repeats every day, automation can manage intake, transfer and record keeping while AI focuses on understanding and generation.',bridgeNote:'Think through the division of work: Which steps genuinely need AI? Which need only fixed rules? Which decisions require human approval?',bridgeFlow:'Repeated problem → AI understanding and drafting → Rule checks → Human approval → Automation decision',bridgeOpen:'Continue to the n8n interactive workflow lab',bridgeLocal:'Practice nodes, data flows and branches in the dedicated lab.',
+ copyright:'Do not remove attribution or falsely claim authorship of this original educational structure, interface, or text. Third-party names and trademarks belong to their owners.',logoNotice:'Uses the original Infinity Eye SVG from the JOEY website, without redrawing it.',portfolio:'Joey research lab / portfolio ↗'
+}};
+let lang='zh', role=0,scenario=0,autoStep=0,idea=0,stage=0,records=1, recordStates=[0];
+const $=id=>document.getElementById(id), t=()=>translations[lang];
+function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
+function btn(text,active,fn){const b=el('button','btn'+(active?' active':''),text);b.onclick=fn;return b}
+function render(){
+ document.documentElement.lang={zh:'zh-Hant',ko:'ko',en:'en'}[lang];
+ document.querySelectorAll('[data-t]').forEach(n=>{let v=t()[n.dataset.t];if(n.dataset.t==='hero')n.innerHTML=v;else n.textContent=v});
+ document.querySelectorAll('[data-lang]').forEach(b=>{b.classList.toggle('active',b.dataset.lang===lang);b.setAttribute('aria-pressed',String(b.dataset.lang===lang))});
+ const c=$('roleCards');c.replaceChildren();t().roleNames.forEach((name,i)=>{let d=el('div','glass card');d.append(el('div','num','0'+(i+1)+' / AI'),el('h3','',name),el('p','muted',t().roleDescs[i]));c.append(d)});
+ const r=$('roleButtons');r.replaceChildren();t().roleNames.forEach((name,i)=>r.append(btn(name,role===i,()=>{role=i;renderRoles()})));renderRoles();
+ const ideas=$('ideaButtons');ideas.replaceChildren();t().ideas.forEach((name,i)=>ideas.append(btn(name,idea===i,()=>{idea=i;stage=0;renderProto()})));renderProto();
+ renderRecords();
+}
+function renderRoles(){[...$('roleButtons').children].forEach((b,i)=>b.classList.toggle('active',i===role));$('roleInput').textContent=t().roleInputs[role];$('roleOutput').textContent=t().roleOutputs[role]}
+function renderProto(){
+ [...$('ideaButtons').children].forEach((b,i)=>b.classList.toggle('active',i===idea));
+ const s=$('protoSteps');s.replaceChildren();t().stages.forEach((name,i)=>{const b=btn((i+1)+'. '+name,stage===i,()=>{stage=i;renderProto()});b.classList.add('step');s.append(b)});
+ $('stageTitle').textContent=t().stages[stage];$('stageDesc').textContent=t().stageDescs[stage];$('stagePrompt').textContent=t().stagePrompts[stage].replace('{idea}',t().ideas[idea]);$('stageResult').textContent=t().stageResults[stage];
+}
+const MINI_I18N={
+zh:{name:'學生：李華',subject:'主旨：請問我的申請進度',mail:'您好，我已經提交成績單，想確認目前是否可以繼續審核。謝謝。',task:'你的任務：核對文件，選出正確的處理狀態，再檢查是否能寄出通知。',steps:['01 讀取申請','02 核對附件','03 更新進度','04 審核通知'],current:'目前狀態',initial:'等待文件確認',needs:'待補交文件',review:'待人工複核',sent:'通知草稿已核准（模擬）',doc1:'成績單（已收到）',doc2:'護照影本（需自行核對）',check:'我已核對護照附件',received:'護照附件存在',missing:'護照附件不存在',choose:'依照文件核對結果，選擇要更新的申請狀態',draft:'通知草稿',approve:'確認並核准草稿',again:'返回重新核對',correct:'判斷正確：狀態已更新，可進入通知審核。',wrong:'目前選擇與核對的附件狀況不一致，請重新判斷。',noCheck:'請先完成附件核對。',noChoice:'請先選擇正確的進度狀態。',approved:'你已完成一次完整的學生申請處理：閱讀 → 核對 → 判斷 → 草稿確認。',summary:'案件進度',log:'操作紀錄',wait:'請先閱讀來信，再按「開始核對」。',open:'開始核對',next:'確認核對結果',complete:'完成處理',caseA:'情境 A · 缺少護照',caseB:'情境 B · 護照齊全',badge:'教學模擬 · 不會寄出郵件',noticeMissing:'您好，經核對，目前仍需補交護照影本。請依學校指定方式提交；完成後將繼續審核。',noticeComplete:'您好，經核對，申請文件目前已收到，將交由承辦人進行下一階段複核。',notes:['已開啟學生申請','已核對附件','已更新案件狀態','已核准通知草稿'],why:'為什麼這一步重要？',insights:['先確認真正需要解決的問題，而不是直接改資料。','AI 可以協助閱讀文字，但「提到已附件」不代表檔案真的存在。','狀態更新必須由具體證據支持，不能只因為按了按鈕就完成。','通知可能影響學生，應先確認收件內容與決策再發出。'],donePrompt:'本次操作完成。想再練習不同情境，可以按「切換練習情境」。'},
+ko:{name:'학생: 이화',subject:'제목: 지원 진행 상황 문의',mail:'안녕하세요. 성적증명서를 제출했습니다. 현재 서류 심사를 진행할 수 있는지 확인 부탁드립니다.',task:'과제: 서류를 확인하고 올바른 상태를 선택한 뒤 안내 초안을 검토하세요.',steps:['01 신청 내용 확인','02 첨부 확인','03 상태 변경','04 안내문 검토'],current:'현재 상태',initial:'서류 확인 대기',needs:'서류 보완 필요',review:'담당자 검토 대기',sent:'안내 초안 승인됨 (시뮬레이션)',doc1:'성적증명서 (접수 완료)',doc2:'여권 사본 (확인 필요)',check:'여권 파일을 확인했습니다',received:'여권 첨부 있음',missing:'여권 첨부 없음',choose:'실제 첨부 상황에 맞게 신청 상태를 선택하세요',draft:'안내문 초안',approve:'초안 확인 및 승인',again:'서류 다시 확인',correct:'정확합니다. 상태가 업데이트되었으며 안내문 검토로 이동합니다.',wrong:'선택한 상태가 첨부 확인 결과와 일치하지 않습니다.',noCheck:'먼저 첨부파일을 확인하세요.',noChoice:'올바른 상태를 선택하세요.',approved:'신청 처리 완료: 읽기 → 확인 → 판단 → 안내 승인.',summary:'신청 진행',log:'처리 기록',wait:'메일을 읽은 뒤 「확인 시작」을 누르세요.',open:'확인 시작',next:'첨부 확인 결과 적용',complete:'처리 완료',caseA:'상황 A · 여권 누락',caseB:'상황 B · 서류 완료',badge:'교육용 시뮬레이션 · 실제 메일 발송 없음',noticeMissing:'안녕하세요. 서류 확인 결과 여권 사본이 필요합니다. 안내된 방법으로 제출해 주시면 검토를 이어가겠습니다.',noticeComplete:'안녕하세요. 신청 서류가 접수되어 다음 단계 담당자 검토를 진행할 예정입니다.',notes:['학생 신청 열람','첨부 확인','상태 변경','안내 초안 승인'],why:'왜 필요한가요?',insights:['데이터를 바꾸기 전에 실제 문제를 파악합니다.','메일에서 첨부했다고 말한 것과 실제 첨부 여부는 다릅니다.','상태 변경은 확인한 근거를 바탕으로 해야 합니다.','학생에게 영향을 주는 안내는 내용을 먼저 확인해야 합니다.'],donePrompt:'다른 상황도 연습하려면 「연습 상황 바꾸기」를 누르세요.'},
+en:{name:'Student: Lee Hua',subject:'Subject: Application status inquiry',mail:'Hello, I submitted my transcript. Could you confirm whether my application can proceed to review? Thank you.',task:'Mission: verify documents, choose the correct status, then approve a draft notice.',steps:['01 Read request','02 Verify documents','03 Update status','04 Review notice'],current:'Current status',initial:'Awaiting verification',needs:'Documents required',review:'Awaiting staff review',sent:'Draft approved (simulation)',doc1:'Transcript (received)',doc2:'Passport copy (verify)',check:'I have checked the passport attachment',received:'Passport attached',missing:'Passport not attached',choose:'Choose the correct application status based on the verified documents',draft:'Draft notice',approve:'Review and approve draft',again:'Verify documents again',correct:'Correct. The status has been updated; review the notification next.',wrong:'That status does not match the verified attachments. Try again.',noCheck:'Verify the documents first.',noChoice:'Choose the appropriate status first.',approved:'You completed the full task: read → verify → decide → review a draft.',summary:'Case progress',log:'Activity log',wait:'Read the email and select “Start verification”.',open:'Start verification',next:'Apply verification result',complete:'Processing complete',caseA:'Scenario A · Missing passport',caseB:'Scenario B · Complete documents',badge:'Educational simulation · No emails sent',noticeMissing:'Hello. We still need a passport copy to continue your application. Please submit it through the designated channel.',noticeComplete:'Hello. We have received the required documents, and your application is ready for staff review.',notes:['Opened student request','Verified actual attachments','Updated application status','Approved draft notice'],why:'Why does this matter?',insights:['Understand the actual problem before changing data.','A claimed attachment in email is not the same as a verified file.','A status must be supported by the evidence, not a button click alone.','Review the content of important outgoing notices before sending.'],donePrompt:'Use “Switch scenario” to practice with different document evidence.'}
+};
+const miniState={scenario:0,step:0,verified:false,choice:null,feedback:'',log:[]};
+function miniText(){return MINI_I18N[lang]}
+function miniReset(change){if(change)miniState.scenario=1-miniState.scenario;miniState.step=0;miniState.verified=false;miniState.choice=null;miniState.feedback='';miniState.log=[];renderRecords()}
+function renderRecords(){
+ const m=miniText(),r=$('records');r.replaceChildren();
+ const head=el('div','mini-head');head.append(el('span','tag',miniState.scenario===0?m.caseA:m.caseB),el('span','tag',m.badge));r.append(head);
+ const journey=el('div','mini-journey');m.steps.forEach((name,i)=>{let item=el('div','mini-step '+(miniState.step===i?'is-current ':'')+(miniState.step>i?'is-done':''),name);journey.append(item)});r.append(journey);
+ const layout=el('div','mini-layout');const left=el('div','mini-pane'),right=el('div','mini-pane');layout.append(left,right);r.append(layout);
+ left.append(el('div','label',m.subject),el('p','mini-mail',m.mail),el('p','mini-task',m.task));
+ right.append(el('div','label',m.summary),el('div','mini-status',m.name+' · '+m.current+'：'+(miniState.step===3||miniState.step===4?(miniState.scenario===0?m.needs:m.review):m.initial)));
+ const desc=el('div','mini-advice');desc.append(el('strong','',m.why),el('p','',m.insights[Math.min(miniState.step,3)]));right.append(desc);
+ const panel=el('div','mini-panel');r.append(panel);
+ const info=el('p','mini-feedback',miniState.feedback||m.wait);panel.append(info);
+ if(miniState.step===0){const button=btn(m.open,false,()=>{miniState.step=1;miniState.log.push(m.notes[0]);miniState.feedback='';renderRecords()});button.classList.add('primary');panel.append(button)}
+ if(miniState.step===1){
+  panel.append(el('strong','',m.doc1),el('p','muted',m.doc2));
+  const control=el('label','mini-check');const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.checked=miniState.verified;checkbox.onchange=()=>{miniState.verified=checkbox.checked;miniState.feedback='';info.textContent=m.check};control.append(checkbox,el('span','',m.check));panel.append(control);
+  panel.append(el('div','mini-evidence',miniState.scenario===0?m.missing:m.received));
+  panel.append(btn(m.next,false,()=>{if(!miniState.verified){miniState.feedback=m.noCheck;info.textContent=miniState.feedback;return;}miniState.step=2;miniState.log.push(m.notes[1]);miniState.feedback='';renderRecords()}));
+ }
+ if(miniState.step===2){
+  panel.append(el('p','',m.choose));const choices=el('div','row');
+  [m.needs,m.review].forEach((v,i)=>{const b=btn(v,miniState.choice===i,()=>{miniState.choice=i;miniState.feedback='';renderRecords()});choices.append(b)});panel.append(choices);
+  panel.append(btn(m.next,false,()=>{if(miniState.choice===null){miniState.feedback=m.noChoice;info.textContent=miniState.feedback;return}if(miniState.choice!==miniState.scenario){miniState.feedback=m.wrong;info.textContent=miniState.feedback;return}miniState.step=3;miniState.log.push(m.notes[2]);miniState.feedback=m.correct;renderRecords()}));
+ }
+ if(miniState.step===3){
+  panel.append(el('div','label',m.draft),el('div','mini-mail',miniState.scenario===0?m.noticeMissing:m.noticeComplete));
+  const b=btn(m.approve,false,()=>{miniState.step=4;miniState.log.push(m.notes[3]);miniState.feedback=m.approved;renderRecords()});b.classList.add('primary');panel.append(b);
+  panel.append(btn(m.again,false,()=>{miniState.step=1;miniState.choice=null;miniState.verified=false;miniState.feedback='';renderRecords()}));
+ }
+ if(miniState.step===4){panel.append(el('p','mini-finish',m.approved),el('p','muted',m.donePrompt));}
+ const logs=el('div','mini-log');logs.append(el('div','label',m.log));miniState.log.forEach((note,i)=>logs.append(el('p','',`${i+1}. ${note}`)));r.append(logs);
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.dataset.lang;render()});
+$('copyPrompt').onclick=async()=>{let v=$('stagePrompt').textContent;try{await navigator.clipboard.writeText(v)}catch(e){let ta=document.createElement('textarea');ta.value=v;document.body.append(ta);ta.select();document.execCommand('copy');ta.remove()}$('copyPrompt').textContent=t().copied;setTimeout(()=>{$('copyPrompt').textContent=t().copy},1500)};
+$('addRecord').onclick=()=>miniReset(true);$('resetRecord').onclick=()=>miniReset(false);
+$('recommend').onclick=()=>{const kind=$('kind').value,frequency=$('frequency').value;const idx=kind==='app'?2:frequency==='once'?3:kind==='text'?1:0;$('recommendResult').textContent=t().advice[idx]};
+
+/* A single worked example complements (rather than replaces) the original five-step explanation. */
+const CASE_TEXT={
+zh:{eyebrow:'貫穿案例 · STUDENT SERVICE TRACKER',title:'完整示範：如何用 AI 做出學生服務進度看板？',intro:'沿用上方 ChatGPT → Claude Code → Codex → 使用者測試 → MVP 的五個階段。左邊看真實可用的指令範本及示範回覆，右邊親手操作同一個示例原型。',leftLabel:'這一步交給 AI 的指令（可複製）',copyPrompt:'複製這一步的指令',showOutput:'查看示範輸出',outputLabel:'這一步應取得的成果',practiceLabel:'親自操作／觀察差異',disclaimer:'本案例、學生姓名、需求及工具輸出均為教學示例；沒有實際呼叫 ChatGPT、Claude Code 或 Codex，也不代表完成真實用戶測試。',stageNames:['ChatGPT：釐清問題','Claude Code：做出原型','Codex：修正問題','使用者測試：完成任務','MVP：檢驗價值'],prompts:[
+'我在學生服務部門工作。每天要回答學生申請進度，資料散落在試算表。請先幫我找出目標使用者、主要痛點、最小三個功能、使用流程和驗收條件。不要寫程式。',
+'請依需求規格建立學生服務進度看板 Prototype。至少包含：搜尋學生、顯示進度、更新處理狀態。以虛構資料示範；說明如何在本機啟動。',
+'請審查學生服務看板。已知問題：學生狀態更新後，頁首「已完成數」沒有刷新。請定位狀態同步問題、做最小修正，並補充驗收測試，不要重寫整個專案。',
+'請設計一個真實使用者測試：讓使用者找到學生「李華」，把申請進度改成「已完成」。記錄任務是否成功、卡住原因與完成時間；不要捏造測試結果。',
+'這個 Prototype 已能搜尋並更新狀態。請根據未來真實測試，規劃 MVP 必要功能、資料權限、任務成功率和使用者滿意度驗證方式，區分「已實現」和「待驗證」。'],
+outputs:[
+'需求規格（示例）\n使用者：學生服務人員、需要查詢進度的學生\n問題：重複詢問、進度難追蹤\nMUST：搜尋姓名／學號、查看申請狀態、更新狀態\n驗收：找到指定學生並在看板看到正確狀態',
+'原型交付示例\n一個可操作的搜尋框、一份虛構學生資料、狀態修改功能與統計區。\n右側就是同樣操作邏輯的本機小型 Demo；並非 Claude Code 真正執行紀錄。',
+'Code Review 示範\n問題：狀態文字變了，統計區仍顯示舊數字。\n修正思路：狀態變更後重新計算統計，讓兩個視圖共用同一份資料。\n驗收：修改狀態後完成數立即同步。',
+'使用者測試範本\n任務：搜尋李華 → 改為已完成 → 確認統計更新。\n記錄：完成／未完成、耗時、操作困難、使用者語句。\n右側只是自我練習，不能當作真實受試者資料。',
+'MVP 評估準則\n原型：能演示操作邏輯。\nMVP：需具備可靠的資料儲存、登入權限、錯誤處理與可供目標使用者操作的核心功能。\n價值驗證：須取得真實使用者的任務完成率與回饋。'],
+search:'搜尋學生（試輸入「李華」）',update:'將搜尋結果改為已完成',summary:'已完成筆數',status:'目前狀態',done:'已完成',pending:'待處理',inprogress:'處理中',queryEmpty:'請先搜尋學生姓名。',notFound:'找不到符合的示例學生。',student:'學生',fix:'套用 Codex 修正示範',bug:'示範 Bug：狀態改變了，但統計尚未同步。',fixed:'示範修正完成：統計與列表重新同步。',test:'檢查這次練習任務',testPass:'練習完成：已搜尋李華，並將狀態改成已完成。這不是實際用戶測試。',testFail:'請先搜尋李華，並將狀態改成已完成。',mvp:'是否可以宣稱「已證實產品具有價值」？',yes:'可以，原型已可操作',no:'不可以，還需要真實使用者驗證',mvpRight:'判斷正確：可操作不等於已驗證價值。仍須真實使用者及測量指標。',mvpWrong:'原型可操作只能證明核心互動可示範，不能證明真實使用者需求。',notShown:'點擊「查看示範輸出」，觀察本階段應產生什麼。',practice0:'先看左側 ChatGPT 需求指令，再用下方五階段按鈕推進同一個案例。',practice1:'在搜尋欄輸入「李華」，然後修改狀態。',practice2:'觀察統計區沒有隨列表變化的示範 Bug，再套用修正。',practice3:'完成指定任務，再檢查完成條件。',practice4:'判斷 Prototype 和 MVP 的區別。',contactLink:'聯絡 Joey · 教學交流',demo:'虛構示例資料',tracker:'學生服務看板（互動示例）'},
+ko:{eyebrow:'연결 사례 · STUDENT SERVICE TRACKER',title:'전체 예제: AI로 학생 서비스 진행 현황판 만들기',intro:'위의 ChatGPT → Claude Code → Codex → 사용자 테스트 → MVP 5단계를 그대로 따라갑니다. 왼쪽은 단계별 프롬프트 및 예시 결과, 오른쪽은 동일한 미니 프로토타입 실습입니다.',leftLabel:'AI에 전달할 프롬프트 (복사 가능)',copyPrompt:'이 단계 프롬프트 복사',showOutput:'예시 결과 보기',outputLabel:'이 단계의 예상 결과물',practiceLabel:'직접 조작 / 차이 관찰',disclaimer:'모든 이름, 데이터 및 AI 응답은 교육용 예시입니다. 실제 ChatGPT·Claude Code·Codex 호출이나 사용자 테스트 기록이 아닙니다.',stageNames:['ChatGPT: 문제 구체화','Claude Code: 프로토타입','Codex: 버그 수정','사용자 테스트','MVP: 가치 검증'],prompts:[
+'학생 서비스 부서에서 신청 진행 상황 문의를 매일 받습니다. 대상 사용자, 핵심 문제, 필수 기능 3가지, 사용자 흐름, 검수 기준을 정리하세요. 아직 코드는 작성하지 마세요.',
+'학생 서비스 진행 현황판 프로토타입을 만드세요. 학생 검색, 진행 상태 확인, 상태 변경을 포함하세요. 가상 데이터만 사용하고 로컬 실행 방법을 제시하세요.',
+'상태를 바꾸면 리스트는 갱신되지만 상단 완료 건수가 바뀌지 않습니다. 원인을 찾아 최소한으로 수정하고 테스트를 추가하세요. 전체를 재작성하지 마세요.',
+'사용자가 「이화」를 검색한 뒤 상태를 「완료」로 변경하는 실사용자 테스트를 설계하세요. 성공 여부, 소요 시간, 혼란 지점을 기록하되 결과는 만들지 마세요.',
+'프로토타입을 바탕으로 MVP 범위, 권한, 데이터 보안, 과제 완료율과 만족도 지표를 설계하세요. 실제 검증과 미검증 사항을 구분하세요.'],
+outputs:[
+'요구사항 예시\n사용자: 학생 서비스 담당자 및 신청 학생\n문제: 반복 문의, 진행 상황 추적 어려움\n핵심 기능: 검색, 상태 보기, 상태 변경\n기준: 특정 학생을 찾아 정확한 상태 확인',
+'프로토타입 예시\n학생 검색 입력란, 가상 학생 목록, 상태 변경 버튼 및 요약 통계.\n오른쪽은 교육용 미니 데모입니다. Claude Code 실행 기록은 아닙니다.',
+'코드 리뷰 예시\n문제: 상태는 변경되지만 완료 건수가 갱신되지 않음.\n수정: 상태 변경 시 동일한 자료로 통계를 다시 계산.\n검수: 목록과 통계가 즉시 일치.',
+'사용자 테스트 템플릿\n검색 → 완료로 상태 변경 → 통계 확인.\n기록: 성공 여부, 소요 시간, 어려운 점.\n오른쪽 자가 연습은 실제 사용자 연구 결과가 아닙니다.',
+'MVP 평가\n프로토타입은 핵심 흐름을 시연합니다.\nMVP는 안정적인 저장, 권한, 오류 처리가 필요합니다.\n가치는 실제 사용자의 수행 및 피드백으로 검증해야 합니다.'],
+search:'학생 검색 (「이화」 입력)',update:'검색 결과를 완료로 변경',summary:'완료 건수',status:'현재 상태',done:'완료',pending:'대기',inprogress:'처리 중',queryEmpty:'먼저 이름을 검색하세요.',notFound:'일치하는 학생이 없습니다.',student:'학생',fix:'Codex 수정 시연 적용',bug:'시연용 버그: 상태 변경 후 통계가 갱신되지 않았습니다.',fixed:'시연용 수정 완료: 목록과 통계가 동기화되었습니다.',test:'실습 과제 확인',testPass:'실습 완료: 이화를 검색해 완료로 변경했습니다. 실제 사용자 테스트 결과가 아닙니다.',testFail:'이화를 검색한 뒤 완료로 변경하세요.',mvp:'「제품 가치가 검증되었다」고 할 수 있을까요?',yes:'네, 작동하니까요',no:'아니요, 실제 사용자 검증이 필요합니다',mvpRight:'정답: 프로토타입 작동은 실제 가치 검증과 다릅니다.',mvpWrong:'작동하는 화면만으로는 실제 수요가 검증되지 않습니다.',notShown:'「예시 결과 보기」를 눌러 단계별 결과물을 확인하세요.',practice0:'왼쪽의 ChatGPT 요구사항 프롬프트를 보고 다섯 단계를 따라가세요.',practice1:'「이화」를 검색한 후 상태를 변경하세요.',practice2:'오래된 요약 통계를 확인한 뒤 수정 시연을 적용하세요.',practice3:'실습 과제를 완료하고 확인하세요.',practice4:'Prototype과 MVP의 차이를 판단하세요.',contactLink:'Joey에게 문의 · 학습 교류',demo:'가상 데이터',tracker:'학생 서비스 현황판 (데모)'},
+en:{eyebrow:'CONNECTED EXAMPLE · STUDENT SERVICE TRACKER',title:'Worked example: build a student service tracker with AI',intro:'Follow the same five stages as the original lesson: ChatGPT → Claude Code → Codex → user testing → MVP. The left side shows copyable prompts and illustrative outputs; the right side is a working miniature prototype.',leftLabel:'Prompt for this stage (copyable)',copyPrompt:'Copy this stage prompt',showOutput:'Show illustrative output',outputLabel:'Expected deliverable for this stage',practiceLabel:'Try it / observe the difference',disclaimer:'All student data, prompts, and tool outputs are illustrative. No real ChatGPT, Claude Code, or Codex invocation or participant testing is claimed.',stageNames:['ChatGPT: frame the problem','Claude Code: prototype','Codex: fix a bug','User testing: perform a task','MVP: validate value'],prompts:[
+'I work in a student services office. Staff repeatedly answer application-status questions from spreadsheets. Identify users, pain points, three minimum features, user journey, and acceptance criteria. Do not write code.',
+'Build a locally runnable student-service tracker prototype with student search, status display, and status editing. Use synthetic data and include launch instructions.',
+'Review a prototype bug: status changes in the list but the summary completed count stays stale. Find the state synchronization issue, make the smallest fix, and add an acceptance test.',
+'Design a real user task: find Lee Hua and mark the application Completed. Record completion, elapsed time and confusion points, without inventing participant results.',
+'Outline MVP features, permission controls, data safety, task success and satisfaction measures for the student tracker. Distinguish implemented features from unverified value.'],
+outputs:[
+'Illustrative requirements\nUsers: student service staff and applicants\nPain point: repeated questions and invisible progress\nMinimum features: search, view status, change status\nAcceptance: retrieve a specific record and confirm its current status',
+'Illustrative prototype\nA search box, synthetic student records, an editable status and a summary count.\nThe right pane is a local simulation, not a Claude Code execution trace.',
+'Illustrative code review\nBug: the list changes but the Completed count remains stale.\nFix: recompute count from the same records after updating state.\nAcceptance: summary and list agree immediately.',
+'User testing template\nTask: search Lee Hua → mark Completed → confirm summary.\nRecord success, elapsed time and observed friction.\nThis self-guided demo is not a real participant study.',
+'MVP evaluation\nPrototype: demonstrates the basic interaction.\nMVP: needs durable storage, access controls and failure handling.\nValue: still requires real-user performance and feedback.'],
+search:'Search student (try “Lee Hua”)',update:'Mark matched student Completed',summary:'Completed records',status:'Current status',done:'Completed',pending:'Pending',inprogress:'In progress',queryEmpty:'Search for a student first.',notFound:'No matching synthetic student.',student:'Student',fix:'Apply illustrative Codex fix',bug:'Illustrative bug: status changes but the summary has not refreshed.',fixed:'Illustrative fix applied: summary and records are synchronized.',test:'Check practice task',testPass:'Practice complete: you searched Lee Hua and marked the record Completed. This is not real participant evidence.',testFail:'Search Lee Hua and mark the record Completed first.',mvp:'Can we claim the product has proven its value?',yes:'Yes, the prototype works',no:'No, real-user validation is still required',mvpRight:'Correct: a working prototype does not establish real-world value.',mvpWrong:'A clickable prototype alone does not verify user need or impact.',notShown:'Click “Show illustrative output” to inspect this stage’s expected deliverable.',practice0:'Read the requirements prompt on the left, then follow the same five stages.',practice1:'Search “Lee Hua” and change the status.',practice2:'Observe the stale summary count and apply the illustrative fix.',practice3:'Perform the specific task, then check the completion condition.',practice4:'Decide whether a prototype already demonstrates MVP value.',contactLink:'Contact Joey · Learning feedback',demo:'Synthetic data',tracker:'Student service tracker (interactive demo)'}
+};
+const caseState={stage:0,revealed:{},query:'',students:[{zh:'李華',ko:'이화',en:'Lee Hua',status:0},{zh:'王明',ko:'왕밍',en:'Wang Ming',status:2},{zh:'陳琳',ko:'천린',en:'Chen Lin',status:1}],displayedCount:1,bugFixed:false,searched:false,updated:false};
+const cx=()=>CASE_TEXT[lang];
+function caseSearchMatches(student){return !!caseState.query.trim() && Object.values(student).some(x=>typeof x==='string'&&x.toLowerCase().includes(caseState.query.trim().toLowerCase()));}
+function buildCase(){
+ document.querySelectorAll('[data-case]').forEach(el=>{el.textContent=cx()[el.dataset.case]||''});
+ const wrap=document.getElementById('caseStages');wrap.replaceChildren();cx().stageNames.forEach((name,i)=>wrap.append(btn((i+1)+' · '+name,caseState.stage===i,()=>{caseState.stage=i;caseState.query='';caseState.searched=false;if(i===3){caseState.updated=false;caseState.students[0].status=0;if(caseState.bugFixed)caseState.displayedCount=caseState.students.filter(s=>s.status===2).length;}renderCase()})));
+ renderCase();
+}
+function renderCase(){
+ const x=cx(),i=caseState.stage;[...document.getElementById('caseStages').children].forEach((b,j)=>b.classList.toggle('active',i===j));
+ document.getElementById('casePrompt').textContent=x.prompts[i];
+ document.getElementById('caseOutput').textContent=caseState.revealed[i]?x.outputs[i]:x.notShown;
+ document.getElementById('caseFeedback').textContent=x['practice'+i];
+ const parent=document.getElementById('caseActivity');parent.replaceChildren();
+ function paragraph(value,cls){parent.append(el('p',cls||'muted',value))}
+ function action(label,handler){const b=btn(label,false,handler);parent.append(b);return b}
+ if(i===0){const d=el('div','case-task');d.textContent=x.outputs[0].split('\\n').join('\n');parent.append(d);paragraph(x.practice0,'case-mini');}
+ if(i===1||i===2||i===3){
+  const heading=el('h3','',x.tracker);parent.append(heading);
+  const label=el('label','label',x.search);label.htmlFor='caseSearchInput';parent.append(label);
+  const input=el('input','case-field');input.id='caseSearchInput';input.value=caseState.query;input.autocomplete='off';input.oninput=e=>{caseState.query=e.target.value;if(caseState.students.some(caseSearchMatches))caseState.searched=true;renderCaseActivityOnly()};parent.append(input);
+  const output=el('div','');output.id='caseDynamic';parent.append(output);renderCaseActivityOnly();
+ }
+ if(i===4){const p=el('div','case-task',x.mvp);parent.append(p);const choices=el('div','case-choice');const yes=btn(x.yes,false,()=>{document.getElementById('caseFeedback').textContent=x.mvpWrong});const no=btn(x.no,false,()=>{document.getElementById('caseFeedback').textContent=x.mvpRight});choices.append(yes,no);parent.append(choices);}
+}
+function renderCaseActivityOnly(){
+ const x=cx(),i=caseState.stage,root=document.getElementById('caseDynamic');if(!root)return;root.replaceChildren();
+ const matches=caseState.students.filter(caseSearchMatches);
+ if(!caseState.query.trim()){root.append(el('p','case-mini',x.queryEmpty));}
+ else if(!matches.length){root.append(el('p','case-mini',x.notFound));}
+ else matches.forEach(st=>{
+  const line=el('div','case-task');line.append(el('strong','',x.student+'：'+st[lang]));line.append(el('div','case-mini',x.status+'：'+[x.pending,x.inprogress,x.done][st.status]));
+  const b=btn(x.update,false,()=>{st.status=2;caseState.updated=st.zh==='李華';if(caseState.bugFixed)caseState.displayedCount=caseState.students.filter(s=>s.status===2).length;renderCaseActivityOnly()});line.append(b);root.append(line);
+ });
+ const stat=el('div','case-task');stat.append(el('div','case-stat',x.summary+'：'+(caseState.bugFixed?caseState.students.filter(s=>s.status===2).length:caseState.displayedCount)));root.append(stat);
+ if(i===2){const msg=el('div','case-mini',caseState.bugFixed?x.fixed:x.bug);root.append(msg);if(!caseState.bugFixed){const fix=btn(x.fix,false,()=>{caseState.bugFixed=true;caseState.displayedCount=caseState.students.filter(s=>s.status===2).length;renderCaseActivityOnly();document.getElementById('caseFeedback').textContent=x.fixed});root.append(fix);}}
+ if(i===3){const check=btn(x.test,false,()=>{document.getElementById('caseFeedback').textContent=caseState.searched&&caseState.updated?x.testPass:x.testFail});root.append(check);}
+}
+document.getElementById('caseCopy').onclick=async()=>{
+ const v=cx().prompts[caseState.stage];let ok=false;try{await navigator.clipboard.writeText(v);ok=true}catch(e){try{const ta=document.createElement('textarea');ta.value=v;document.body.append(ta);ta.select();ok=document.execCommand('copy');ta.remove()}catch(_){} }
+ document.getElementById('caseFeedback').textContent=ok?translations[lang].copied:'Copy unavailable / 無法複製 / 복사 실패';
+};
+document.getElementById('caseReveal').onclick=()=>{caseState.revealed[caseState.stage]=true;document.getElementById('caseOutput').textContent=cx().outputs[caseState.stage]};
+const oldRender=render;
+render=function(){oldRender();buildCase()};
+
+render();$('recommend').click();
+</script></body></html>
