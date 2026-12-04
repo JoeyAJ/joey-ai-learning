@@ -217,7 +217,7 @@ advice:['Start with a no-AI test workflow using n8n Manual Trigger + Google Shee
 bridgeTitle:'Once AI solves a problem, how do you make it repeatable?',bridgeDesc:'Imagine AI has read an application email, identified missing details and drafted a reply. If the work repeats every day, automation can manage intake, transfer and record keeping while AI focuses on understanding and generation.',bridgeNote:'Think through the division of work: Which steps genuinely need AI? Which need only fixed rules? Which decisions require human approval?',bridgeFlow:'Repeated problem → AI understanding and drafting → Rule checks → Human approval → Automation decision',bridgeOpen:'Continue to the n8n interactive workflow lab',bridgeLocal:'Practice nodes, data flows and branches in the dedicated lab.',
  copyright:'Do not remove attribution or falsely claim authorship of this original educational structure, interface, or text. Third-party names and trademarks belong to their owners.',portfolio:'Joey research lab / portfolio ↗'
 }};
-let lang='zh', role=0,scenario=0,autoStep=0,idea=0,stage=0,records=1, recordStates=[0];
+let lang=(()=>{try{const q=new URLSearchParams(location.search).get('lang');return ['zh','ko','en'].includes(q)?q:'zh'}catch(e){return 'zh'}})(), role=0,scenario=0,autoStep=0,idea=0,stage=0,records=1, recordStates=[0];
 const $=id=>document.getElementById(id), t=()=>translations[lang];
 function el(tag,cls,text){const x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
 function btn(text,active,fn){const b=el('button','btn'+(active?' active':''),text);b.onclick=fn;return b}
